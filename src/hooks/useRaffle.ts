@@ -124,6 +124,7 @@ export function useRaffle(onWinCallback?: (winner: RaffleItem) => void) {
 
     setStatus('spinning');
     setWinner(null);
+    sound.playWhoosh();
 
     const totalSteps = 35 + Math.floor(Math.random() * 15); // Total jumps before landing
     let currentStep = 0;
