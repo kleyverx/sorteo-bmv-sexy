@@ -1,0 +1,142 @@
+@import './styles/fonts.css';
+@import "tailwindcss";
+
+@theme {
+  --font-delight: 'Delight', 'Pacifico', 'Brush Script MT', cursive;
+  --font-acumin: 'Acumin Pro', 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Acumin Pro Wide', 'Acumin Pro', 'Montserrat', 'Syne', sans-serif;
+
+  --color-raffa-bg: #e02451;
+  --color-raffa-dark: #3b0514;
+  --color-raffa-crimson: #e02451;
+  --color-raffa-vibrant: #ff3366;
+  --color-raffa-hotpink: #e02451;
+  --color-raffa-neonpink: #ff2d60;
+  --color-raffa-lightpink: #ff7597;
+  --color-raffa-cyan: #5fbca4;
+  --color-raffa-electric: #48a890;
+  --color-raffa-neonblue: #7ee2ca;
+  --color-raffa-gold: #ffd700;
+  --color-raffa-amber: #f59e0b;
+
+  --shadow-neon-pink: 0 0 25px rgba(224, 36, 81, 0.75), 0 0 50px rgba(224, 36, 81, 0.35);
+  --shadow-neon-blue: 0 0 25px rgba(95, 188, 164, 0.85), 0 0 50px rgba(95, 188, 164, 0.4);
+  --shadow-neon-gold: 0 0 30px rgba(255, 215, 0, 0.9), 0 0 60px rgba(245, 158, 11, 0.5);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #2b020c;
+  color: #ffffff;
+  user-select: none;
+  -webkit-user-select: none;
+  font-family: var(--font-acumin);
+  background: radial-gradient(circle at 50% 10%, #e02451 0%, #a81237 45%, #4a0417 80%, #200108 100%);
+  min-height: 100vh;
+}
+
+/* Custom Text Stroke Utility for Bold Headline like "GRAN RIFA" */
+.text-stroke-white {
+  -webkit-text-stroke: 2px #ffffff;
+}
+
+.text-stroke-crimson {
+  -webkit-text-stroke: 1.5px #6e0921;
+}
+
+.text-stroke-cyan {
+  -webkit-text-stroke: 1px #5fbca4;
+}
+
+.text-shadow-strong {
+  text-shadow: 0 4px 12px rgba(0, 0, 0, 0.85), 0 0 20px rgba(224, 36, 81, 0.6);
+}
+
+.text-shadow-neon {
+  text-shadow: 0 0 10px rgba(95, 188, 164, 0.9), 0 0 20px rgba(72, 168, 144, 0.7);
+}
+
+.text-shadow-pink {
+  text-shadow: 0 0 8px rgba(224, 36, 81, 0.9), 0 0 16px rgba(255, 45, 96, 0.7);
+}
+
+/* Glassmorphism panel */
+.glass-panel {
+  background: rgba(65, 4, 20, 0.68);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.45);
+}
+
+.glass-tile {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.04) 100%);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+/* Tile cross mark animation (when marked/won) */
+.tile-strikethrough {
+  position: relative;
+}
+.tile-strikethrough::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 8%;
+  right: 8%;
+  height: 5px;
+  background: linear-gradient(90deg, #5fbca4 0%, #ffffff 50%, #7ee2ca 100%);
+  border-radius: 9999px;
+  box-shadow: 0 0 10px #5fbca4, 0 0 20px #5fbca4;
+  transform: translateY(-50%) rotate(-25deg);
+  z-index: 10;
+  pointer-events: none;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(30, 0, 10, 0.6);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 42, 133, 0.5);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 42, 133, 0.8);
+}
+
+@keyframes floatUp {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-80px) scale(1.4);
+  }
+}
+
+@keyframes bounceShort {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.animate-bounce-short {
+  animation: bounceShort 1.2s infinite ease-in-out;
+}
+
+@keyframes pulseGlow {
+  0%, 100% { transform: scale(1); filter: drop-shadow(0 0 15px rgba(0,210,255,0.8)); }
+  50% { transform: scale(1.08); filter: drop-shadow(0 0 28px rgba(255,42,133,1)); }
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 1.2s infinite ease-in-out;
+}

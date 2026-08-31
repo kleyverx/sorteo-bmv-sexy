@@ -1,0 +1,30 @@
+/* Fonts setup for Delight & Acumin */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,700;1,900&family=Pacifico&family=Plus+Jakarta+Sans:wght@400;600;700;800;900&family=Syne:wght@700;800;900&family=Alex+Brush&family=Dancing+Script:wght@700&display=swap');
+
+@font-face {
+  font-family: 'Delight';
+  src: local('Delight'), local('Delight Script'), local('Pacifico'),
+       url('https://fonts.gstatic.com/s/pacifico/v22/FwZY7-QcgWhA2CQP35Z6.woff2') format('woff2');
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Acumin Pro';
+  src: local('Acumin Pro'), local('Acumin'), local('Montserrat'),
+       url('https://fonts.gstatic.com/s/montserrat/v26/JTUHjIg1_i6t8kCHKm4532VJOt5-QNFgpCtr6Hw5aXo.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Acumin Pro Wide';
+  src: local('Acumin Pro Wide'), local('Acumin Pro Black'), local('Syne'),
+       url('https://fonts.gstatic.com/s/syne/v22/8vIS7w4qzmVxsWxjBCHSnkhmtm8.woff2') format('woff2');
+  font-weight: 700 900;
+  font-style: normal;
+  font-display: swap;
+}
+
