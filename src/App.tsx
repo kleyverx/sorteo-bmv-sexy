@@ -9,10 +9,13 @@ import { WinnerModal } from './components/WinnerModal';
 import { SettingsModal } from './components/SettingsModal';
 import { HistoryModal } from './components/HistoryModal';
 import { useRaffle } from './hooks/useRaffle';
+import { useViewerCount } from './hooks/useViewerCount';
+import { LiveViewersBadge } from './components/LiveViewersBadge';
 import type { RaffleItem } from './types/raffle';
 
 export function App() {
   const confettiRef = useRef<ConfettiRef>(null);
+  const { liveViewers, totalVisits, newViewerJoined } = useViewerCount();
 
   // Modals state
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
@@ -56,6 +59,13 @@ export function App() {
 
       {/* Main Container */}
       <main className="relative z-10 flex-1 flex flex-col items-center justify-between w-full max-w-4xl mx-auto px-2 sm:px-4">
+        {/* Live Active Viewers & Total Visits Badge */}
+        <LiveViewersBadge
+          liveViewers={liveViewers}
+          totalVisits={totalVisits}
+          newViewerJoined={newViewerJoined}
+        />
+
         {/* Header */}
         <Header
           config={config}
