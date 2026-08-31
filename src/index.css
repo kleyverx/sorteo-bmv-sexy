@@ -27,19 +27,13 @@
 body {
   margin: 0;
   padding: 0;
-  background-color: #1a020a;
+  background-color: #200108;
   color: #ffffff;
   user-select: none;
   -webkit-user-select: none;
   font-family: var(--font-acumin);
-  background: 
-    radial-gradient(ellipse at 20% 0%, rgba(224, 36, 81, 0.95) 0%, rgba(168, 18, 55, 0.65) 35%, transparent 70%),
-    radial-gradient(ellipse at 85% 100%, rgba(95, 188, 164, 0.85) 0%, rgba(47, 125, 106, 0.55) 40%, transparent 75%),
-    radial-gradient(circle at 85% 20%, rgba(95, 188, 164, 0.35) 0%, transparent 50%),
-    radial-gradient(circle at 15% 85%, rgba(224, 36, 81, 0.45) 0%, transparent 55%),
-    linear-gradient(145deg, #3d0515 0%, #1c050d 45%, #061f18 100%);
+  background: radial-gradient(circle at 50% 10%, #e02451 0%, #a81237 42%, #4d0417 78%, #200108 100%);
   min-height: 100vh;
-  background-attachment: fixed;
 }
 
 /* Custom Text Stroke Utility for Bold Headline like "GRAN RIFA" */
@@ -139,10 +133,12 @@ body {
 }
 
 @keyframes pulseGlow {
-  0%, 100% { transform: scale(1); filter: drop-shadow(0 0 15px rgba(0,210,255,0.8)); }
-  50% { transform: scale(1.08); filter: drop-shadow(0 0 28px rgba(255,42,133,1)); }
+  0%, 100% { transform: scale(1); filter: drop-shadow(0 0 15px rgba(95,188,164,0.8)); }
+  50% { transform: scale(1.08); filter: drop-shadow(0 0 28px rgba(224,36,81,1)); }
 }
 
 .animate-pulse-glow {
   animation: pulseGlow 1.2s infinite ease-in-out;
 }
+
+
