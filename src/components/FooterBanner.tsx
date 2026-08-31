@@ -34,7 +34,7 @@ export const FooterBanner: React.FC<FooterBannerProps> = ({ message, onReactEmoj
       <div className="mt-3 flex items-center justify-between px-4 py-2.5 rounded-full bg-black/50 backdrop-blur-md border border-white/15">
         <span className="text-xs text-white/60 font-medium">Reaccionar al sorteo:</span>
         <div className="flex items-center gap-3">
-          {['😍', '😂', '😮', '🔥', '🎉'].map((emoji) => (
+          {['😈', '😍', '😂', '🔥', '🎉'].map((emoji) => (
             <button
               key={emoji}
               onClick={(e) => handleEmojiClick(emoji, e)}

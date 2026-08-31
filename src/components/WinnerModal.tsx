@@ -95,10 +95,10 @@ export const WinnerModal: React.FC<WinnerModalProps> = ({
           </button>
           <button
             onClick={onFireFireworks}
-            className="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-semibold text-white flex items-center gap-1.5 transition-all active:scale-95"
+            className="px-3 py-1.5 rounded-xl bg-purple-900/40 hover:bg-purple-800/60 border border-purple-400/40 text-xs font-semibold text-purple-200 flex items-center gap-1.5 transition-all active:scale-95 shadow-sm"
           >
-            <Sparkles className="w-3.5 h-3.5 text-yellow-300" />
-            Fuegos Artificiales
+            <span className="text-sm">😈</span>
+            Fuegos Diablito
           </button>
         </div>
 

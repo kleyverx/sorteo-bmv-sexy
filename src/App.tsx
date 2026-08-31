@@ -87,8 +87,10 @@ export function App() {
         <FooterBanner
           message={config.footerText}
           onReactEmoji={(emoji) => {
-            if (emoji === '🎉' || emoji === '🔥') {
-              confettiRef.current?.fire({ particleCount: 30, spread: 60 });
+            if (emoji === '😈') {
+              confettiRef.current?.fireFireworks();
+            } else if (emoji === '🎉' || emoji === '🔥') {
+              confettiRef.current?.fire({ particleCount: 35, spread: 70 });
             }
           }}
         />

@@ -82,11 +82,22 @@ export const Confetti = forwardRef<ConfettiRef, Props>((props, ref) => {
     }
   }, [])
 
-  // Celebratory Fireworks helper
+  // Celebratory Fireworks helper with purple devil emoji 😈
   const fireFireworks = useCallback(() => {
     const duration = 3.5 * 1000
     const animationEnd = Date.now() + duration
-    const defaults = { startVelocity: 30, spread: 360, ticks: 70, zIndex: 9999 }
+    const devilShape = (confetti as any).shapeFromText
+      ? (confetti as any).shapeFromText({ text: '😈', scalar: 3 })
+      : 'square'
+
+    const defaults = {
+      startVelocity: 35,
+      spread: 360,
+      ticks: 90,
+      zIndex: 9999,
+      shapes: [devilShape, 'circle', 'square'],
+      scalar: 1.5,
+    }
 
     function randomInRange(min: number, max: number) {
       return Math.random() * (max - min) + min
@@ -99,22 +110,22 @@ export const Confetti = forwardRef<ConfettiRef, Props>((props, ref) => {
         return clearInterval(interval)
       }
 
-      const particleCount = 50 * (timeLeft / duration)
+      const particleCount = 45 * (timeLeft / duration)
 
-      // Burst from random spots
+      // Burst with purple devils and brand colors
       void instanceRef.current?.({
         ...defaults,
         particleCount,
-        origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 },
-        colors: ['#e02451', '#5fbca4', '#ffffff', '#ffd700'],
+        origin: { x: randomInRange(0.1, 0.35), y: Math.random() - 0.2 },
+        colors: ['#a855f7', '#8b5cf6', '#e02451', '#5fbca4', '#ffffff', '#ffd700'],
       })
       void instanceRef.current?.({
         ...defaults,
         particleCount,
-        origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 },
-        colors: ['#ff7597', '#7ee2ca', '#ffffff', '#f59e0b'],
+        origin: { x: randomInRange(0.65, 0.9), y: Math.random() - 0.2 },
+        colors: ['#9333ea', '#7c3aed', '#ff7597', '#7ee2ca', '#ffffff', '#f59e0b'],
       })
-    }, 250)
+    }, 240)
   }, [])
 
   // Side Cannons helper
