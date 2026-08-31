@@ -179,6 +179,12 @@ export function useRaffle(onWinCallback?: (winner: RaffleItem) => void) {
 
       setCurrentIndex(activePointer);
 
+      // Trigger heartbeat suspense in final deceleration steps
+      const stepsRemaining = totalSteps - currentStep;
+      if (stepsRemaining === 4 || stepsRemaining === 2) {
+        sound.playHeartbeat();
+      }
+
       // Pitch slightly as it decelerates
       const progress = currentStep / totalSteps;
       const pitchMod = 0.8 + progress * 0.6;

@@ -11,6 +11,7 @@ import { HistoryModal } from './components/HistoryModal';
 import { useRaffle } from './hooks/useRaffle';
 import { useViewerCount } from './hooks/useViewerCount';
 import { LiveViewersBadge } from './components/LiveViewersBadge';
+import { LiveBroadcastOverlay } from './components/LiveBroadcastOverlay';
 import type { RaffleItem } from './types/raffle';
 
 export function App() {
@@ -56,6 +57,9 @@ export function App() {
 
       {/* Decorative Lights and Glass Flyer Accents */}
       <DecorativeElements />
+
+      {/* Live Stream Broadcast Overlay (Timer, Fullscreen, Live Chat) */}
+      <LiveBroadcastOverlay />
 
       {/* Main Container */}
       <main className="relative z-10 flex-1 flex flex-col items-center justify-between w-full max-w-4xl mx-auto px-2 sm:px-4">

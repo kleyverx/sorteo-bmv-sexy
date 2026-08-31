@@ -113,6 +113,45 @@ export function useSoundEffects(soundEnabled: boolean = true) {
     }
   }, [soundEnabled, getAudioContext]);
 
+  // Deep Heartbeat suspense thud for Live broadcasts
+  const playHeartbeat = useCallback(() => {
+    if (!soundEnabled) return;
+    try {
+      const ctx = getAudioContext();
+      if (!ctx) return;
+
+      const now = ctx.currentTime;
+
+      // First lub
+      const osc1 = ctx.createOscillator();
+      const gain1 = ctx.createGain();
+      osc1.type = 'sine';
+      osc1.frequency.setValueAtTime(85, now);
+      osc1.frequency.exponentialRampToValueAtTime(35, now + 0.12);
+      gain1.gain.setValueAtTime(0.35, now);
+      gain1.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+      osc1.connect(gain1);
+      gain1.connect(ctx.destination);
+      osc1.start(now);
+      osc1.stop(now + 0.13);
+
+      // Second dub
+      const osc2 = ctx.createOscillator();
+      const gain2 = ctx.createGain();
+      osc2.type = 'sine';
+      osc2.frequency.setValueAtTime(70, now + 0.14);
+      osc2.frequency.exponentialRampToValueAtTime(30, now + 0.30);
+      gain2.gain.setValueAtTime(0.4, now + 0.14);
+      gain2.gain.exponentialRampToValueAtTime(0.001, now + 0.30);
+      osc2.connect(gain2);
+      gain2.connect(ctx.destination);
+      osc2.start(now + 0.14);
+      osc2.stop(now + 0.31);
+    } catch {
+      // ignore
+    }
+  }, [soundEnabled, getAudioContext]);
+
   // Grand Celebratory Victory Fanfare
   const playWinFanfare = useCallback(() => {
     if (!soundEnabled) return;
@@ -266,5 +305,5 @@ export function useSoundEffects(soundEnabled: boolean = true) {
     }
   }, [soundEnabled, getAudioContext]);
 
-  return { playTick, playWhoosh, playWinFanfare, playClick, playFireworkBurst };
+  return { playTick, playWhoosh, playHeartbeat, playWinFanfare, playClick, playFireworkBurst };
 }
