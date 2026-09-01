@@ -23,10 +23,15 @@ export const WinnerModal: React.FC<WinnerModalProps> = ({
 
   if (!isOpen || !winner) return null;
 
-  const handleCopy = () => {
-    navigator.clipboard.writeText(`¡El número ganador es el ${winner.value}! 🎉`);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(`¡El número ganador es el ${winner.value}! 🎉`);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Clipboard access is denied outside HTTPS / without a user gesture.
+      alert(`¡El número ganador es el ${winner.value}! 🎉`);
+    }
   };
 
   return (
@@ -66,7 +71,7 @@ export const WinnerModal: React.FC<WinnerModalProps> = ({
 
         {/* BIG WINNER NUMBER DISPLAY */}
         <div className="my-4 relative group">
-          <div className="px-8 py-4 rounded-3xl bg-gradient-to-br from-yellow-300 via-amber-400 to-yellow-500 border-4 border-white shadow-[0_0_50px_rgba(255,215,0,0.8)] transform transition-transform hover:scale-105">
+          <div className="px-8 pt-4 pb-8 rounded-3xl bg-gradient-to-br from-yellow-300 via-amber-400 to-yellow-500 border-4 border-white shadow-[0_0_50px_rgba(255,215,0,0.8)] transform transition-transform hover:scale-105">
             <span
               className="text-6xl sm:text-8xl font-black text-gray-950 tracking-tighter"
               style={{ fontFamily: '"Acumin Pro Wide", "Acumin Pro", sans-serif' }}
@@ -74,7 +79,7 @@ export const WinnerModal: React.FC<WinnerModalProps> = ({
               {winner.value}
             </span>
           </div>
-          <span className="absolute -bottom-3 left-1/2 -translate-x-1/2 px-4 py-0.5 rounded-full bg-black/90 text-yellow-300 text-xs font-bold uppercase tracking-wider border border-yellow-400/50 shadow-md">
+          <span className="absolute -bottom-3.5 left-1/2 -translate-x-1/2 px-4 py-0.5 rounded-full bg-black/90 text-yellow-300 text-xs font-bold uppercase tracking-wider border border-yellow-400/50 shadow-md">
             Número Premiado
           </span>
         </div>
@@ -105,7 +110,7 @@ export const WinnerModal: React.FC<WinnerModalProps> = ({
         {/* Actions Button Row */}
         <div className="w-full flex flex-col sm:flex-row items-center gap-3">
           <button
-            onClick={handleCopy}
+            onClick={() => void handleCopy()}
             className="w-full sm:w-1/2 py-3 px-4 rounded-2xl bg-white/15 hover:bg-white/25 border border-white/30 text-white font-bold text-sm flex items-center justify-center gap-2 transition-all active:scale-95 shadow-md"
           >
             {copied ? (

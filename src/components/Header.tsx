@@ -1,6 +1,7 @@
 import React from 'react';
 import type { RaffleConfig } from '../types/raffle';
-import { Sparkles, Trophy } from 'lucide-react';
+import { Trophy } from 'lucide-react';
+import { BmvLogo } from './BmvLogo';
 
 interface HeaderProps {
   config: RaffleConfig;
@@ -10,37 +11,27 @@ interface HeaderProps {
 
 export const Header: React.FC<HeaderProps> = ({ config, availableCount, totalCount }) => {
   return (
-    <header className="relative flex flex-col items-center justify-center text-center pt-3 pb-2 z-10">
-      {/* Top Small Tag */}
-      <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/40 border border-raffa-cyan/40 text-xs font-semibold text-raffa-cyan shadow-sm backdrop-blur-md mb-1">
-        <Sparkles className="w-3.5 h-3.5 text-raffa-cyan animate-pulse" />
-        <span className="tracking-wider uppercase">Sorteo 100% Aleatorio</span>
-        <span className="w-1.5 h-1.5 rounded-full bg-raffa-cyan animate-ping" />
+    <header className="relative flex flex-col items-center justify-center text-center pt-2 pb-2 z-10 w-full">
+      {/* 1. Official BMV Sexy SVG Logo */}
+      <div className="flex items-center justify-center mt-3 mb-1 w-full">
+        <BmvLogo className="w-64 sm:w-80 md:w-[26rem]" />
       </div>
 
-      {/* Main Title Container */}
-      <div className="relative inline-block my-1 select-none">
-        {/* BIG WHITE BOLD HEADLINE */}
-        <h1 className="text-5xl sm:text-7xl md:text-8xl font-black tracking-tight uppercase text-white drop-shadow-[0_6px_15px_rgba(0,0,0,0.85)] leading-none font-display">
+      {/* 2. Below the BMV Logo: GRAN RIFA headline */}
+      <div className="relative inline-block mt-1 mb-2 select-none">
+        <h1 className="text-4xl sm:text-6xl md:text-7xl font-black tracking-tight sm:tracking-wide uppercase text-white drop-shadow-[0_6px_20px_rgba(0,0,0,0.95)] leading-none font-display">
           {config.title || 'GRAN RIFA'}
         </h1>
-
-        {/* Script Badge Overlay (BMV Sexy) */}
-        {config.subtitle && (
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rotate-[-6deg] z-20 pointer-events-none">
-            <span className="font-delight text-2xl sm:text-4xl md:text-5xl font-bold text-raffa-hotpink bg-black/70 px-4 py-0.5 rounded-2xl border border-raffa-hotpink/80 shadow-neon-pink whitespace-nowrap text-shadow-pink block">
-              {config.subtitle}
-            </span>
-          </div>
-        )}
+        {/* Subtle glowing accent underline */}
+        <div className="h-1 w-24 sm:w-36 mx-auto mt-2 rounded-full bg-gradient-to-r from-transparent via-raffa-cyan to-transparent shadow-[0_0_12px_#5fbca4]" />
       </div>
 
       {/* Counter Summary Pills */}
-      <div className="flex items-center gap-2 mt-2 text-xs sm:text-sm font-medium">
-        <span className="px-3 py-1 rounded-lg bg-black/35 border border-white/20 text-white/90 backdrop-blur-sm">
+      <div className="flex items-center gap-2 mt-1 text-xs sm:text-sm font-medium">
+        <span className="px-3 py-1 rounded-lg bg-black/40 border border-white/20 text-white/90 backdrop-blur-sm">
           Total: <strong className="text-white font-bold">{totalCount}</strong> números
         </span>
-        <span className="px-3 py-1 rounded-lg bg-emerald-950/40 border border-emerald-400/40 text-emerald-300 backdrop-blur-sm flex items-center gap-1">
+        <span className="px-3 py-1 rounded-lg bg-emerald-950/50 border border-emerald-400/40 text-emerald-300 backdrop-blur-sm flex items-center gap-1">
           <Trophy className="w-3.5 h-3.5 text-emerald-400" />
           Disponibles: <strong className="font-bold">{availableCount}</strong>
         </span>
@@ -48,4 +39,5 @@ export const Header: React.FC<HeaderProps> = ({ config, availableCount, totalCou
     </header>
   );
 };
+
 

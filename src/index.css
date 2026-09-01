@@ -4,7 +4,7 @@
 @theme {
   --font-delight: 'Delight', 'Pacifico', 'Brush Script MT', cursive;
   --font-acumin: 'Acumin Pro', 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-display: 'Acumin Pro Wide', 'Acumin Pro', 'Montserrat', 'Syne', sans-serif;
+  --font-display: 'Acumin Pro Wide', 'Acumin Pro', 'Syne', 'Montserrat', sans-serif;
 
   --color-raffa-bg: #e02451;
   --color-raffa-dark: #3b0514;
@@ -142,3 +142,26 @@ body {
 }
 
 
+
+/* Modal entrance (was referenced as .animate-fadeIn but never defined) */
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.98); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.18s ease-out;
+}
+
+/* Gentle float for the prize photos on each side */
+@keyframes floatSide {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-bounce-short,
+  .animate-pulse-glow {
+    animation: none;
+  }
+}

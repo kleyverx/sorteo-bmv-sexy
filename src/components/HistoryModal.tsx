@@ -19,14 +19,19 @@ export const HistoryModal: React.FC<HistoryModalProps> = ({
 
   if (!isOpen) return null;
 
-  const handleCopyList = () => {
+  const handleCopyList = async () => {
     if (history.length === 0) return;
     const text = history
       .map((h, i) => `#${history.length - i} -> Ganador: Número ${h.item.value} (${h.timestamp})`)
       .join('\n');
-    navigator.clipboard.writeText(`🏆 LISTA DE GANADORES:\n${text}`);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    try {
+      await navigator.clipboard.writeText(`🏆 LISTA DE GANADORES:\n${text}`);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Clipboard access is denied outside HTTPS / without a user gesture.
+      alert(`🏆 LISTA DE GANADORES:\n${text}`);
+    }
   };
 
   return (
@@ -95,7 +100,7 @@ export const HistoryModal: React.FC<HistoryModalProps> = ({
             </button>
 
             <button
-              onClick={handleCopyList}
+              onClick={() => void handleCopyList()}
               className="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-raffa-cyan to-raffa-electric text-black font-bold text-xs flex items-center justify-center gap-1.5 shadow-neon-blue transition-all"
             >
               {copied ? (

@@ -1,6 +1,5 @@
 import type { ReactNode } from "react"
 import React, {
-  createContext,
   forwardRef,
   useCallback,
   useEffect,
@@ -14,6 +13,7 @@ import type {
   Options as ConfettiOptions,
 } from "canvas-confetti"
 import confetti from "canvas-confetti"
+import { ConfettiContext } from "./ConfettiContext"
 
 export type ConfettiRef = {
   fire: (options?: ConfettiOptions) => Promise<void> | void
@@ -28,8 +28,6 @@ type Props = React.ComponentPropsWithRef<"canvas"> & {
   manualstart?: boolean
   children?: ReactNode
 }
-
-export const ConfettiContext = createContext<ConfettiRef | null>(null)
 
 export const Confetti = forwardRef<ConfettiRef, Props>((props, ref) => {
   const {

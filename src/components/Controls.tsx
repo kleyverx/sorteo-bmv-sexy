@@ -1,5 +1,5 @@
-import React from 'react';
-import { Play, RotateCcw, Settings, History, Volume2, VolumeX, Loader2 } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { Play, RotateCcw, Settings, History, Volume2, VolumeX, Loader2, Maximize, Minimize } from 'lucide-react';
 import type { RaffleStatus } from '../types/raffle';
 
 interface ControlsProps {
@@ -24,6 +24,23 @@ export const Controls: React.FC<ControlsProps> = ({
   onToggleSound,
 }) => {
   const isSpinning = status === 'spinning' || status === 'revealing';
+  const [isFullscreen, setIsFullscreen] = useState(false);
+
+  // Track fullscreen from the browser itself, so pressing Esc or F11 keeps the icon honest.
+  useEffect(() => {
+    const sync = () => setIsFullscreen(Boolean(document.fullscreenElement));
+    document.addEventListener('fullscreenchange', sync);
+    sync();
+    return () => document.removeEventListener('fullscreenchange', sync);
+  }, []);
+
+  const toggleFullscreen = () => {
+    if (document.fullscreenElement) {
+      void document.exitFullscreen().catch(() => {});
+    } else {
+      void document.documentElement.requestFullscreen().catch(() => {});
+    }
+  };
 
   return (
     <div className="w-full max-w-xl mx-auto px-4 py-3 flex flex-col items-center gap-3 z-10">
@@ -55,7 +72,9 @@ export const Controls: React.FC<ControlsProps> = ({
       </button>
 
       {/* SECONDARY TOOLBAR BUTTONS */}
-      <div className="flex items-center justify-between w-full gap-2">
+      <div className="flex flex-wrap items-center justify-center sm:justify-between w-full gap-2">
+        {/* Settings + History take a full row on phones, then share the row from sm up */}
+        <div className="flex items-center gap-2 w-full sm:w-auto sm:flex-1">
         {/* Settings Button */}
         <button
           onClick={onOpenSettings}
@@ -81,6 +100,10 @@ export const Controls: React.FC<ControlsProps> = ({
           )}
         </button>
 
+        </div>
+
+        {/* Icon actions wrap together as one block */}
+        <div className="flex items-center justify-center gap-2 shrink-0">
         {/* Reset Button */}
         <button
           onClick={onReset}
@@ -104,6 +127,20 @@ export const Controls: React.FC<ControlsProps> = ({
             <VolumeX className="w-4 h-4 text-white/40" />
           )}
         </button>
+
+        {/* Fullscreen Toggle */}
+        <button
+          onClick={toggleFullscreen}
+          className="p-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white/90 transition-all active:scale-95"
+          title={isFullscreen ? 'Salir de pantalla completa' : 'Pantalla completa'}
+        >
+          {isFullscreen ? (
+            <Minimize className="w-4 h-4 text-raffa-cyan" />
+          ) : (
+            <Maximize className="w-4 h-4 text-raffa-cyan" />
+          )}
+        </button>
+        </div>
       </div>
     </div>
   );

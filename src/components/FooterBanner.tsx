@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 
 interface FooterBannerProps {
   message: string;
@@ -7,13 +7,14 @@ interface FooterBannerProps {
 
 export const FooterBanner: React.FC<FooterBannerProps> = ({ message, onReactEmoji }) => {
   const [floatingEmojis, setFloatingEmojis] = useState<{ id: number; emoji: string; x: number }[]>([]);
+  const nextEmojiId = useRef(0);
 
   const handleEmojiClick = (emoji: string, e: React.MouseEvent) => {
     if (onReactEmoji) onReactEmoji(emoji);
     
     // Create floating reaction
     const rect = e.currentTarget.getBoundingClientRect();
-    const newId = Date.now() + Math.random();
+    const newId = nextEmojiId.current++;
     setFloatingEmojis(prev => [...prev, { id: newId, emoji, x: rect.left + rect.width / 2 }]);
 
     setTimeout(() => {

@@ -109,7 +109,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
               }`}
             >
               <Hash className="w-3.5 h-3.5" />
-              <span>Rango de Números (1 al 30)</span>
+              <span>Rango de Números</span>
             </button>
             <button
               type="button"
@@ -132,7 +132,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                 <input
                   type="number"
                   min="2"
-                  max="150"
+                  max="200"
                   value={totalNumbers}
                   onChange={e => setTotalNumbers(Number(e.target.value))}
                   className="w-full px-3 py-2 rounded-xl bg-white/10 border border-white/20 text-white font-bold text-center focus:outline-none focus:border-raffa-cyan"
